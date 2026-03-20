@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="icon192.png.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daily Positive Quotes</title>
+  <link rel="manifest" href="manifest.json" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #c9d4d5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    
+    .container {
+      width: 350px;
+      background: #ffffff;
+      padding: 30px 20px;
+      border-radius: 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 50px;
+      box-shadow: 0 8px 20px rgba(213, 228, 5, 0.2);
+    }
+
+  
+
+    h1 {
+      font-size: 18px;
+      background: #ffeb3b;
+      padding: 12px 10px;
+      border-radius: 8px;
+      margin: 0;
+      width: 100%;
+      text-emphasis-color: yellow;
+      text-align: center;
+    }
+
+    
+    #quote {
+      font-size: 16px;
+      color: #302b2b;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    
+    button {
+      padding: 12px 20px;
+      background: #25cb1c;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #6aad18;
+      
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌞 Daily Positive Quote</h1>
+    <div id="quote">Loading your quote...</div>
+    <button onclick="showRandomQuote()">Click a New Quote</button>
+  </div>
+
+  <script>
+    const quotes = [
+      "I think, therefore I am.  -René Descartes",
+      "The only thing we have to fear is fear itself. -Franklin D. Roosevelt",
+      "Every day is a second chance. -Unknown",
+      "That's one small step for man, one giant leap for mankind -Neil Armstrong.",
+      "You are stronger than you think. -Unknown",
+      "Progress, not perfection. -Unknown",
+      "Fall seven times, stand up eight. -Unknown",
+      "Your only limit is your mind. -Unknown",
+      "Success is the sum of small efforts repeated. -Robert Collier",
+      "Do something today that your future self will thank you for. -Unknown",
+      "Positive anything is better than negative nothing. -Unknown",
+      "Smile, it's free therapy.  Unknownn",
+      "Smile, it’s free therapy – Unknown",
+      "Happiness is contagious, spread it! – Unknown",
+      "Be your own kind of happy – Unknown",
+"Positive vibes only – Unknown",
+"Your smile can change the world – Unknown",
+"Life is short, make it sweet – Unknown",
+"Do more things that make you forget to check your phone – Unknown",
+"Start each day with a grateful heart – Unknown",
+"Be the reason someone smiles today – Unknown",
+"Life is tough, but so are you – Unknown",
+"Happiness is homemade – Unknown",
+"Collect moments, not things – Unknown",
+"You are stronger than you think – Unknown",
+"Enjoy the little things – Unknown",
+"Your only limit is your mind – Unknown",
+"Bloom where you are planted – Unknown",
+"Think happy, be happy – Unknown",
+"Today is a good day to have a good day – Unknown",
+"Do what makes your soul shine – Unknown",
+"Life is better when you’re laughing – Unknown",
+"Be silly. Be honest. Be kind – Unknown",
+"Choose joy every day – Unknown",
+"Life is a gift, unwrap it with a smile – Unknown",
+"Dream big, sparkle more, shine bright – Unknown",
+"Happiness looks good on you – Unknown",
+"Keep shining, the world needs your light – Unknown",
+"Today is full of possibilities – Unknown",
+"Good vibes only – Unknown",
+"Smile more, worry less – Unknown",
+"Let your joy be contagious – Unknown", 
+"Life is short, buy the shoes – Unknown",
+"Smile, it’s free therapy  Unknown",
+       
+
+  ];
+
+
+
+    function showRandomQuote() {
+      const randomIndex = Math.floor(Math.random() * quotes.length);
+      document.getElementById("quote").textContent = quotes[randomIndex];
+    }
+
+    window.alert = () => showRandomQuote();
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js")
+        .then(() => console.log("Service Worker registered"))
+        .catch(err => console.error("SW failed:", err));
+    }
+  </script>
+</body>
+</html>
